@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Ramos Repórter | Notícia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-grid">
+            <a href="index.html" class="logo">RAMOS<span>REPÓRTER</span></a>
+            <a href="index.html" style="color: var(--primary); text-decoration: none;">← Voltar</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <article style="max-width: 800px; margin: 50px auto;">
+            <span id="detail-category" style="color: var(--primary); text-transform: uppercase; font-weight: bold;"></span>
+            <h1 id="detail-title" style="font-size: 3rem; line-height: 1.1; margin: 20px 0;"></h1>
+            <p id="detail-date" style="color: var(--text-gray);"></p>
+            <img id="detail-image" src="" style="width: 100%; border-radius: 15px; margin: 30px 0;">
+            <div id="detail-text" style="font-size: 1.2rem; white-space: pre-wrap;"></div>
+            
+            <div style="background: #1a1a1a; padding: 25px; border-left: 5px solid var(--primary); margin-top: 40px;">
+                <h4>🎙️ Comentário do Ramos</h4>
+                <p id="detail-opinion" style="font-style: italic; color: var(--text-gray);"></p>
+            </div>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const id = localStorage.getItem('currentNewsId');
+            const news = JSON.parse(localStorage.getItem('news')) || [];
+            const item = news.find(n => n.id == id);
+            if(item) {
+                document.getElementById('detail-title').innerText = item.title;
+                document.getElementById('detail-category').innerText = item.category;
+                document.getElementById('detail-date').innerText = `Publicado em ${item.date} por Ramos`;
+                document.getElementById('detail-image').src = item.image;
+                document.getElementById('detail-text').innerText = item.content;
+                document.getElementById('detail-opinion').innerText = item.opinion;
+            }
+        });
+    </script>
+</body>
+</html>
